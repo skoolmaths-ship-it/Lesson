@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Above and Below Adventure</title>
+    <meta
+      name="description"
+      content="Standalone Above and Below lesson with narration and picture-based questions."
+    />
+    <style>
+      :root {
+        --bg-1: #c8edff;
+        --bg-2: #f4fbff;
+        --ink: #20324d;
+        --soft-ink: #4c6587;
+        --line: #d9e8fb;
+        --card: #ffffff;
+        --mint: #22ad91;
+        --mint-dark: #166f5d;
+        --gold: #ffcf4c;
+        --good-bg: #ecfff8;
+        --good-border: #b4eedc;
+        --try-bg: #fff2f4;
+        --try-border: #ffc9d4;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        font-family: "Nunito", "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 15% 18%, #ffffff 0%, transparent 35%),
+          radial-gradient(circle at 85% 12%, #fff5d6 0%, transparent 26%),
+          linear-gradient(180deg, var(--bg-1) 0%, #eaf7ff 55%, #fffef7 100%);
+        padding: 14px;
+      }
+
+      #app {
+        width: min(1040px, 100%);
+        margin: 0 auto;
+      }
+
+      .shell {
+        overflow: hidden;
+        border-radius: 28px;
+        background: var(--card);
+        border: 3px solid #e5f2ff;
+        box-shadow: 0 18px 38px rgba(28, 60, 103, 0.13);
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 2px solid #eff6ff;
+        background: linear-gradient(90deg, #ffffff 0%, #f7fffd 100%);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .brand-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #edfff9;
+        border: 2px solid #cbf2e8;
+        color: var(--mint-dark);
+        display: grid;
+        place-items: center;
+        font-size: 1.1rem;
+        font-weight: 800;
+      }
+
+      .brand h1 {
+        font-size: 1.05rem;
+      }
+
+      .brand p {
+        color: #5f7898;
+        font-size: 0.8rem;
+      }
+
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .pill {
+        border-radius: 999px;
+        border: 1px solid #cfece5;
+        padding: 8px 12px;
+        font-size: 0.86rem;
+        font-weight: 800;
+        color: var(--mint-dark);
+        background: #eefbf8;
+      }
+
+      .pill.gold {
+        border-color: #ffe6a0;
+        color: #775a00;
+        background: #fff7dd;
+      }
+
+      .icon-btn {
+        border: 0;
+        border-radius: 12px;
+        padding: 9px 11px;
+        font-size: 0.85rem;
+        font-weight: 800;
+        cursor: pointer;
+        color: #274466;
+        background: #edf5ff;
+      }
+
+      .icon-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .screen {
+        padding: 18px;
+      }
+
+      .card {
+        width: min(940px, 100%);
+        margin: 0 auto;
+        background: #ffffff;
+        border: 2px solid #edf4ff;
+        border-radius: 24px;
+        padding: 18px 16px 20px;
+      }
+
+      .title {
+        text-align: center;
+        font-size: clamp(1.35rem, 3.8vw, 2.1rem);
+        line-height: 1.15;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: var(--soft-ink);
+        font-size: clamp(0.98rem, 2.7vw, 1.22rem);
+        margin-bottom: 10px;
+      }
+
+      .hero-sticker {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .hero-sticker span {
+        display: inline-block;
+        border: 2px solid #f4df96;
+        background: #fff8de;
+        color: #7c5e03;
+        border-radius: 999px;
+        padding: 7px 12px;
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .goal-list {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        margin: 14px auto 0;
+        width: min(740px, 100%);
+      }
+
+      .goal-list li {
+        border: 1px solid #d7edf7;
+        background: #f7fcff;
+        border-radius: 14px;
+        padding: 11px 12px;
+        font-size: 1rem;
+      }
+
+      .btn-row {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .btn-primary,
+      .btn-secondary,
+      .btn-choice {
+        border: 0;
+        border-radius: 14px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 900;
+        line-height: 1.2;
+        transition: transform 0.14s ease, box-shadow 0.14s ease;
+      }
+
+      .btn-primary {
+        min-width: 170px;
+        padding: 13px 16px;
+        color: #ffffff;
+        background: linear-gradient(180deg, #34c2a6 0%, #1fa58b 100%);
+        box-shadow: 0 9px 18px rgba(35, 170, 143, 0.28);
+      }
+
+      .btn-secondary {
+        min-width: 160px;
+        padding: 12px 14px;
+        color: #2d496a;
+        background: #edf5ff;
+        box-shadow: 0 7px 14px rgba(49, 92, 136, 0.18);
+      }
+
+      .btn-choice {
+        width: 100%;
+        text-align: left;
+        border: 2px solid #dfe9f7;
+        background: #f7faff;
+        color: #1f324d;
+        padding: 11px 12px;
+      }
+
+      .btn-primary:hover,
+      .btn-secondary:hover,
+      .btn-choice:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary:disabled,
+      .btn-secondary:disabled,
+      .btn-choice:disabled,
+      .icon-btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.58;
+        transform: none;
+      }
+
+      .progress-wrap {
+        width: min(650px, 100%);
+        margin: 10px auto 8px;
+      }
+
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.86rem;
+        color: #547192;
+        margin-bottom: 6px;
+      }
+
+      .track {
+        width: 100%;
+        height: 13px;
+        border-radius: 999px;
+        background: #eef4ff;
+        border: 1px solid #dae7fb;
+        overflow: hidden;
+      }
+
+      .fill {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #53e8ca 0%, #35bde8 100%);
+        transition: width 0.2s ease;
+      }
+
+      .question-chip {
+        margin: 0 auto 10px;
+        width: fit-content;
+        border-radius: 999px;
+        border: 1px solid #ffe8a6;
+        background: #fff6dc;
+        color: #7f6100;
+        font-size: 0.88rem;
+        font-weight: 900;
+        padding: 7px 11px;
+      }
+
+      .question-text {
+        text-align: center;
+        font-size: clamp(1.2rem, 3.2vw, 1.7rem);
+        line-height: 1.2;
+        margin: 8px 0 10px;
+      }
+
+      .choice-grid {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 9px;
+      }
+
+      .choice-tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: 1px solid #d8e5f8;
+        background: #ffffff;
+        margin-right: 9px;
+        font-size: 1.1rem;
+      }
+
+      .btn-choice.good {
+        border-color: #5bd5b9;
+        background: #e9fff8;
+      }
+
+      .btn-choice.bad {
+        border-color: #ff9eb5;
+        background: #fff1f4;
+      }
+
+      .feedback {
+        margin-top: 11px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        padding: 11px 12px;
+        text-align: center;
+        font-weight: 800;
+      }
+
+      .feedback.good {
+        background: var(--good-bg);
+        border-color: var(--good-border);
+        color: #0f5e4f;
+      }
+
+      .feedback.try {
+        background: var(--try-bg);
+        border-color: var(--try-border);
+        color: #8d3351;
+      }
+
+      .scene {
+        position: relative;
+        width: min(920px, 100%);
+        height: 300px;
+        margin: 8px auto 12px;
+        overflow: hidden;
+        border-radius: 18px;
+        border: 2px solid #d4e6fa;
+      }
+
+      .scene-caption {
+        text-align: center;
+        color: #547293;
+        margin-top: -2px;
+        font-size: 0.9rem;
+      }
+
+      .scene.shelf {
+        background: linear-gradient(180deg, #f5f9ff 0%, #edf4ff 100%);
+      }
+
+      .scene.table {
+        background: linear-gradient(180deg, #f6fbff 0%, #eff7ff 100%);
+      }
+
+      .scene.room,
+      .scene.practice {
+        background:
+          linear-gradient(180deg, #d4ecff 0%, #f2f8ff 58%, #ffe8c8 58%, #ffe3bc 100%);
+      }
+
+      .shelf-board {
+        position: absolute;
+        left: 7%;
+        width: 86%;
+        height: 14px;
+        border-radius: 8px;
+        background: #51433f;
+      }
+
+      .shelf-board.b1 {
+        top: 28%;
+      }
+
+      .shelf-board.b2 {
+        top: 52%;
+      }
+
+      .shelf-board.b3 {
+        top: 77%;
+      }
+
+      .table-top {
+        position: absolute;
+        left: 12%;
+        top: 40%;
+        width: 76%;
+        height: 18px;
+        border-radius: 8px;
+        background: #b6723b;
+      }
+
+      .table-leg {
+        position: absolute;
+        top: 44%;
+        width: 10px;
+        height: 38%;
+        border-radius: 5px;
+        background: #98603a;
+      }
+
+      .table-leg.l1 {
+        left: 22%;
+      }
+
+      .table-leg.l2 {
+        left: 72%;
+      }
+
+      .room-wall-item {
+        position: absolute;
+        background: #e9f3ff;
+        border: 2px solid #c4daf7;
+        border-radius: 10px;
+      }
+
+      .room-drawer {
+        position: absolute;
+        left: 10%;
+        top: 44%;
+        width: 23%;
+        height: 32%;
+        border-radius: 12px;
+        background: #cb7f45;
+        border: 2px solid #a46130;
+      }
+
+      .room-drawer:before,
+      .room-drawer:after {
+        content: "";
+        position: absolute;
+        left: 10%;
+        width: 80%;
+        height: 2px;
+        background: #9d5a2e;
+      }
+
+      .room-drawer:before {
+        top: 33%;
+      }
+
+      .room-drawer:after {
+        top: 66%;
+      }
+
+      .room-desk {
+        position: absolute;
+        left: 54%;
+        top: 46%;
+        width: 34%;
+        height: 20%;
+        border-radius: 10px;
+        background: #9fd1f8;
+        border: 2px solid #78b6e4;
+      }
+
+      .room-desk-leg {
+        position: absolute;
+        top: 66%;
+        width: 11px;
+        height: 18%;
+        border-radius: 6px;
+        background: #6fa0c7;
+      }
+
+      .room-desk-leg.l1 {
+        left: 58%;
+      }
+
+      .room-desk-leg.l2 {
+        left: 82%;
+      }
+
+      .room-bed {
+        position: absolute;
+        left: 40%;
+        top: 61%;
+        width: 24%;
+        height: 15%;
+        border-radius: 12px;
+        background: #9ab8e8;
+        border: 2px solid #7f9dd0;
+      }
+
+      .scene-item {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        min-width: 84px;
+        text-align: center;
+        pointer-events: none;
+      }
+
+      .scene-item .glyph {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto;
+        border-radius: 14px;
+        border: 2px solid #d4e6f9;
+        background: #ffffff;
+        display: grid;
+        place-items: center;
+        font-size: 1.9rem;
+      }
+
+      .scene-item .label {
+        margin-top: 4px;
+        font-size: 0.76rem;
+        font-weight: 800;
+        color: #2d4768;
+        text-shadow: 0 1px 0 #ffffff;
+      }
+
+      .scene-item.focus .glyph {
+        border-color: #ffcf4c;
+        box-shadow: 0 0 0 4px rgba(255, 207, 76, 0.3);
+      }
+
+      .word-row {
+        margin-top: 11px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 10px;
+      }
+
+      .word-btn {
+        border: 2px solid #d5e3f9;
+        border-radius: 14px;
+        background: #f1f7ff;
+        color: #244668;
+        min-height: 56px;
+        font-size: 1.1rem;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .word-btn.active {
+        border-color: #f5d575;
+        background: #fff8e5;
+        color: #7b5a00;
+      }
+
+      .word-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .sentence {
+        text-align: center;
+        font-size: clamp(1.05rem, 3vw, 1.35rem);
+        line-height: 1.3;
+        margin: 4px 0 10px;
+      }
+
+      .blank {
+        display: inline-block;
+        min-width: 90px;
+        text-align: center;
+        border-bottom: 4px dashed #b9d0ef;
+        color: #3f629a;
+        font-weight: 900;
+      }
+
+      .mini-note {
+        text-align: center;
+        color: #5f7c9f;
+        margin-top: 8px;
+      }
+
+      .summary-grid {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+      }
+
+      .summary-box {
+        border-radius: 14px;
+        border: 1px solid #dfebff;
+        background: #f8fbff;
+        padding: 10px 11px;
+      }
+
+      .summary-box h3 {
+        font-size: 0.98rem;
+        margin-bottom: 5px;
+      }
+
+      .sparkle-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .spark {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        opacity: 0;
+        animation: pop 0.9s ease-out forwards;
+      }
+
+      @keyframes pop {
+        0% {
+          transform: translate3d(0, 0, 0) scale(0.4);
+          opacity: 0;
+        }
+        12% {
+          opacity: 1;
+        }
+        100% {
+          transform: translate3d(var(--x), var(--y), 0) scale(1);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .topbar {
+          align-items: flex-start;
+        }
+
+        .screen {
+          padding: 12px;
+        }
+
+        .card {
+          padding: 14px 11px 16px;
+          border-radius: 18px;
+        }
+
+        .scene {
+          height: 250px;
+        }
+
+        .scene-item .glyph {
+          width: 50px;
+          height: 50px;
+          font-size: 1.6rem;
+        }
+
+        .scene-item .label {
+          font-size: 0.67rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      (function () {
+        "use strict";
+
+        const QUESTION_SET = [
+          {
+            prompt: "What is below the dice?",
+            options: ["Beach ball", "Teddy bear"],
+            answerIndex: 0,
+            scene: "shelf",
+            focus: ["Dice", "Beach ball"]
+          },
+          {
+            prompt: "What is above the ball?",
+            options: ["Cake", "Oil drum"],
+            answerIndex: 0,
+            scene: "shelf",
+            focus: ["Beach ball", "Cake"]
+          },
+          {
+            prompt: "What is above everything?",
+            options: ["Beach ball", "Teddy bear"],
+            answerIndex: 1,
+            scene: "shelf",
+            focus: ["Teddy bear"]
+          },
+          {
+            prompt: "What is below the dice to the left?",
+            options: ["Beach ball", "Oil drum"],
+            answerIndex: 0,
+            scene: "shelf",
+            focus: ["Dice", "Beach ball"]
+          },
+          {
+            prompt: "What is above the ball to the right?",
+            options: ["Cake", "Dice"],
+            answerIndex: 1,
+            scene: "shelf",
+            focus: ["Beach ball", "Dice"]
+          },
+          {
+            prompt: "What position is bottle?",
+            options: ["above the table", "below the table"],
+            answerIndex: 0,
+            scene: "table",
+            focus: ["Bottle", "Table"]
+          },
+          {
+            prompt: "What position is cone?",
+            options: ["above the table", "below the table"],
+            answerIndex: 1,
+            scene: "table",
+            focus: ["Cone", "Table"]
+          },
+          {
+            prompt: "What is below the chest of drawers?",
+            options: ["Coffee mug", "Football", "shoes"],
+            answerIndex: 1,
+            scene: "room",
+            focus: ["Chest of drawers", "Football"]
+          },
+          {
+            prompt: "What is above the chest of drawers?",
+            options: ["Pillow", "Dart board", "Speaker"],
+            answerIndex: 1,
+            scene: "room",
+            focus: ["Chest of drawers", "Dart board"]
+          },
+          {
+            prompt: "What is below the chest of desk?",
+            options: ["Pillow", "Box", "Speaker"],
+            answerIndex: 2,
+            scene: "room",
+            focus: ["Desk", "Speaker"]
+          }
+        ];
+
+        const PRACTICE_SET = [
+          {
+            sentence: "The clock is dash the painting on the wall.",
+            expected: "above",
+            focus: ["Clock", "Painting"]
+          },
+          {
+            sentence: "The cushion is dash the telescope.",
+            expected: "below",
+            focus: ["Cushion", "Telescope"]
+          },
+          {
+            sentence: "The red box is dash the shelf.",
+            expected: "below",
+            focus: ["Red box", "Shelf"]
+          },
+          {
+            sentence: "The books are dash the bed.",
+            expected: "above",
+            focus: ["Books", "Bed"]
+          }
+        ];
+
+        const STICKERS = ["Great spotting!", "Super work!", "Nice thinking!", "You did it!"];
+
+        const SCENE_ITEMS = {
+          shelf: [
+            { label: "Teddy bear", glyph: "🧸", x: 50, y: 20 },
+            { label: "Cake", glyph: "🧁", x: 35, y: 45 },
+            { label: "Dice", glyph: "🎲", x: 63, y: 45 },
+            { label: "Beach ball", glyph: "🏐", x: 41, y: 70 },
+            { label: "Oil drum", glyph: "🛢️", x: 67, y: 70 }
+          ],
+          table: [
+            { label: "Bottle", glyph: "🧴", x: 58, y: 30 },
+            { label: "Cone", glyph: "🔺", x: 47, y: 75 },
+            { label: "Table", glyph: "🟫", x: 35, y: 44 }
+          ],
+          room: [
+            { label: "Dart board", glyph: "🎯", x: 17, y: 16 },
+            { label: "Chest of drawers", glyph: "🗄️", x: 21, y: 56 },
+            { label: "Football", glyph: "⚽", x: 12, y: 82 },
+            { label: "Pillow", glyph: "🛏️", x: 47, y: 60 },
+            { label: "Box", glyph: "📦", x: 72, y: 22 },
+            { label: "Desk", glyph: "🖥️", x: 72, y: 53 },
+            { label: "Speaker", glyph: "🔊", x: 73, y: 82 }
+          ],
+          practice: [
+            { label: "Shelf", glyph: "🟫", x: 18, y: 17 },
+            { label: "Red box", glyph: "🟥", x: 18, y: 35 },
+            { label: "Clock", glyph: "🕒", x: 56, y: 18 },
+            { label: "Painting", glyph: "🖼️", x: 56, y: 38 },
+            { label: "Telescope", glyph: "🔭", x: 34, y: 55 },
+            { label: "Cushion", glyph: "🛋️", x: 28, y: 75 },
+            { label: "Books", glyph: "📚", x: 76, y: 56 },
+            { label: "Bed", glyph: "🛏️", x: 76, y: 76 }
+          ]
+        };
+
+        const state = {
+          stage: "intro",
+          questionIndex: 0,
+          selectedAnswerIndex: -1,
+          questionAnswered: false,
+          questionCorrect: false,
+          score: 0,
+          stars: 0,
+          streak: 0,
+          practiceIndex: 0,
+          practiceSelectedWord: "",
+          practiceChecked: false,
+          practiceScore: 0,
+          practiceCorrect: false,
+          narrationOn: true,
+          lastNarrationKey: ""
+        };
+
+        const app = document.getElementById("app");
+        const canNarrate =
+          typeof window !== "undefined" &&
+          "speechSynthesis" in window &&
+          "SpeechSynthesisUtterance" in window;
+
+        function normalize(text) {
+          return String(text || "")
+            .toLowerCase()
+            .replace(/[^a-z0-9 ]/g, "")
+            .trim();
+        }
+
+        function escapeHtml(value) {
+          return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#39;");
+        }
+
+        function stickerLine() {
+          return STICKERS[(state.questionIndex + state.streak + state.practiceIndex) % STICKERS.length];
+        }
+
+        function sceneBaseMarkup(sceneName) {
+          if (sceneName === "shelf") {
+            return `
+              <div class="shelf-board b1"></div>
+              <div class="shelf-board b2"></div>
+              <div class="shelf-board b3"></div>
+            `;
+          }
+          if (sceneName === "table") {
+            return `
+              <div class="table-top"></div>
+              <div class="table-leg l1"></div>
+              <div class="table-leg l2"></div>
+            `;
+          }
+          if (sceneName === "room") {
+            return `
+              <div class="room-drawer"></div>
+              <div class="room-desk"></div>
+              <div class="room-desk-leg l1"></div>
+              <div class="room-desk-leg l2"></div>
+              <div class="room-bed"></div>
+            `;
+          }
+          if (sceneName === "practice") {
+            return `
+              <div class="room-wall-item" style="left: 51%; top: 28%; width: 12%; height: 13%;"></div>
+              <div class="room-wall-item" style="left: 13%; top: 14%; width: 10%; height: 8%;"></div>
+              <div class="room-bed" style="left: 67%; top: 70%; width: 20%;"></div>
+            `;
+          }
+          return "";
+        }
+
+        function renderScene(sceneName, focusList, caption) {
+          const items = SCENE_ITEMS[sceneName] || [];
+          const focusSet = new Set((focusList || []).map(normalize));
+          const itemMarkup = items
+            .map((item) => {
+              const focused = focusSet.has(normalize(item.label)) ? "focus" : "";
+              return `
+                <div class="scene-item ${focused}" style="left:${item.x}%; top:${item.y}%;">
+                  <div class="glyph">${item.glyph}</div>
+                  <div class="label">${escapeHtml(item.label)}</div>
+                </div>
+              `;
+            })
+            .join("");
+          return `
+            <div class="scene ${sceneName}">
+              ${sceneBaseMarkup(sceneName)}
+              ${itemMarkup}
+            </div>
+            <p class="scene-caption">${escapeHtml(caption || "")}</p>
+          `;
+        }
+
+        function topbarLabel() {
+          if (state.stage === "intro") return "Welcome";
+          if (state.stage === "quiz") return "Picture Questions";
+          if (state.stage === "practice") return "Sentence Cards";
+          return "Celebration";
+        }
+
+        function renderTopbar() {
+          return `
+            <header class="topbar">
+              <div class="brand">
+                <div class="brand-badge">AB</div>
+                <div>
+                  <h1>Above and Below Adventure</h1>
+                  <p>${topbarLabel()}</p>
+                </div>
+              </div>
+              <div class="topbar-right">
+                <button class="icon-btn" id="toggle-narration" ${canNarrate ? "" : "disabled"}>
+                  Narration: ${state.narrationOn && canNarrate ? "ON" : "OFF"}
+                </button>
+                <button class="icon-btn" id="read-now" ${canNarrate ? "" : "disabled"}>Read aloud</button>
+                <div class="pill">Stars: ${state.stars}</div>
+                <div class="pill gold">Score: ${state.score}/${QUESTION_SET.length}</div>
+              </div>
+            </header>
+          `;
+        }
+
+        function renderIntro() {
+          return `
+            <article class="card">
+              <div class="hero-sticker"><span>Lesson adapted from project.txt and made upload-ready in one file.</span></div>
+              <h2 class="title">Learn position words with pictures and sound</h2>
+              <p class="subtitle">Tap a choice, listen to narration, and earn stars.</p>
+              <ul class="goal-list">
+                <li>Understand positional language: <b>above</b> and <b>below</b>.</li>
+                <li>Describe where objects are in relation to each other.</li>
+                <li>Use picture clues to answer each question.</li>
+              </ul>
+              <div class="btn-row">
+                <button class="btn-primary" id="start-quiz">Start lesson</button>
+              </div>
+              ${
+                canNarrate
+                  ? '<p class="mini-note">Narration uses your browser voice. You can toggle it anytime.</p>'
+                  : '<p class="mini-note">Narration is not available in this browser.</p>'
+              }
+            </article>
+          `;
+        }
+
+        function renderQuestion() {
+          const q = QUESTION_SET[state.questionIndex];
+          const current = state.questionIndex + 1;
+          const progress = (current / QUESTION_SET.length) * 100;
+          const options = q.options
+            .map((option, index) => {
+              let stateClass = "";
+              if (state.questionAnswered && index === q.answerIndex) stateClass = "good";
+              if (
+                state.questionAnswered &&
+                state.selectedAnswerIndex === index &&
+                index !== q.answerIndex
+              ) {
+                stateClass = "bad";
+              }
+              const disabled = state.questionAnswered ? "disabled" : "";
+              const marker = String.fromCharCode(65 + index);
+              return `
+                <button class="btn-choice ${stateClass}" data-answer="${index}" ${disabled}>
+                  <span class="choice-tag">${marker}</span>${escapeHtml(option)}
+                </button>
+              `;
+            })
+            .join("");
+
+          let feedback = "";
+          if (state.questionAnswered) {
+            const good = state.questionCorrect;
+            const text = good
+              ? `${stickerLine()}`
+              : `Nice try. Correct answer: ${q.options[q.answerIndex]}.`;
+            feedback = `
+              <div class="feedback ${good ? "good" : "try"}">${escapeHtml(text)}</div>
+              <div class="btn-row">
+                <button class="btn-primary" id="question-next">
+                  ${current === QUESTION_SET.length ? "Go to sentence cards" : "Next question"}
+                </button>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="card">
+              <div class="question-chip">Question ${current} of ${QUESTION_SET.length}</div>
+              ${renderScene(q.scene, q.focus, "Picture clue for this question")}
+              <h2 class="question-text">${escapeHtml(q.prompt)}</h2>
+              <div class="choice-grid">${options}</div>
+              ${feedback}
+              <div class="progress-wrap">
+                <div class="progress-meta">
+                  <span>Lesson progress</span>
+                  <span>${Math.round(progress)}%</span>
+                </div>
+                <div class="track"><div class="fill" style="width:${progress}%"></div></div>
+              </div>
+            </article>
+          `;
+        }
+
+        function sentenceWithBlank(sentence, picked) {
+          const fill = picked ? escapeHtml(picked) : "_____";
+          return escapeHtml(sentence).replace("dash", `<span class="blank">${fill}</span>`);
+        }
+
+        function renderPractice() {
+          const card = PRACTICE_SET[state.practiceIndex];
+          const current = state.practiceIndex + 1;
+          const progress = (current / PRACTICE_SET.length) * 100;
+          const selected = state.practiceSelectedWord;
+          let feedback = "";
+          if (state.practiceChecked) {
+            const text = state.practiceCorrect
+              ? "Correct! Great use of position language."
+              : `Good attempt. In this picture, the best answer is "${card.expected}".`;
+            feedback = `<div class="feedback ${state.practiceCorrect ? "good" : "try"}">${escapeHtml(
+              text
+            )}</div>`;
+          }
+          return `
+            <article class="card">
+              <div class="question-chip">Sentence card ${current} of ${PRACTICE_SET.length}</div>
+              ${renderScene("practice", card.focus, "Use the picture to complete the sentence")}
+              <p class="sentence">${sentenceWithBlank(card.sentence, selected)}</p>
+              <div class="word-row">
+                <button class="word-btn ${selected === "above" ? "active" : ""}" data-word="above">above</button>
+                <button class="word-btn ${selected === "below" ? "active" : ""}" data-word="below">below</button>
+              </div>
+              ${feedback}
+              <div class="btn-row">
+                <button class="btn-secondary" id="check-practice" ${
+                  selected && !state.practiceChecked ? "" : "disabled"
+                }>Check</button>
+                <button class="btn-primary" id="practice-next" ${
+                  state.practiceChecked ? "" : "disabled"
+                }>${current === PRACTICE_SET.length ? "Finish lesson" : "Next sentence"}</button>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-meta">
+                  <span>Sentence progress</span>
+                  <span>${Math.round(progress)}%</span>
+                </div>
+                <div class="track"><div class="fill" style="width:${progress}%"></div></div>
+              </div>
+            </article>
+          `;
+        }
+
+        function renderResult() {
+          const totalQuiz = QUESTION_SET.length;
+          const totalPractice = PRACTICE_SET.length;
+          const quizPercent = Math.round((state.score / totalQuiz) * 100);
+          const practicePercent = Math.round((state.practiceScore / totalPractice) * 100);
+          const title =
+            quizPercent >= 90
+              ? "Excellent explorer!"
+              : quizPercent >= 70
+              ? "Great explorer!"
+              : "Keep exploring!";
+
+          return `
+            <article class="card">
+              <div class="hero-sticker"><span>Lesson complete</span></div>
+              <h2 class="title">${escapeHtml(title)}</h2>
+              <p class="subtitle">You completed picture questions and sentence cards.</p>
+              <div class="summary-grid">
+                <section class="summary-box">
+                  <h3>Picture questions</h3>
+                  <p>${state.score}/${totalQuiz} correct (${quizPercent}%)</p>
+                </section>
+                <section class="summary-box">
+                  <h3>Sentence cards</h3>
+                  <p>${state.practiceScore}/${totalPractice} correct (${practicePercent}%)</p>
+                </section>
+                <section class="summary-box">
+                  <h3>Stars earned</h3>
+                  <p>${state.stars} stars</p>
+                </section>
+              </div>
+              <p class="mini-note">Remember: above means higher, below means lower.</p>
+              <div class="btn-row">
+                <button class="btn-primary" id="restart-lesson">Play again</button>
+              </div>
+            </article>
+          `;
+        }
+
+        function renderScreen() {
+          if (state.stage === "intro") return renderIntro();
+          if (state.stage === "quiz") return renderQuestion();
+          if (state.stage === "practice") return renderPractice();
+          return renderResult();
+        }
+
+        function getNarrationText() {
+          if (state.stage === "intro") {
+            return "Welcome to Above and Below Adventure. Press start lesson when you are ready.";
+          }
+          if (state.stage === "quiz") {
+            const q = QUESTION_SET[state.questionIndex];
+            return "Look at the picture. " + q.prompt;
+          }
+          if (state.stage === "practice") {
+            const p = PRACTICE_SET[state.practiceIndex];
+            return "Use the picture to complete this sentence. " + p.sentence.replace("dash", "blank");
+          }
+          return "Lesson complete. Great work today.";
+        }
+
+        function speak(text, interrupt) {
+          if (!canNarrate || !state.narrationOn) return;
+          if (interrupt) window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.rate = 0.9;
+          utter.pitch = 1.08;
+          utter.lang = "en-US";
+          const voices = window.speechSynthesis.getVoices();
+          const english = voices.find((voice) => /^en-/i.test(voice.lang));
+          if (english) utter.voice = english;
+          window.speechSynthesis.speak(utter);
+        }
+
+        function maybeNarrate() {
+          const key = state.stage + ":" + state.questionIndex + ":" + state.practiceIndex;
+          if (state.lastNarrationKey === key) return;
+          state.lastNarrationKey = key;
+          speak(getNarrationText(), true);
+        }
+
+        function stopNarration() {
+          if (canNarrate) {
+            window.speechSynthesis.cancel();
+          }
+        }
+
+        function sparkleBurst(count) {
+          const layer = document.getElementById("sparkles");
+          if (!layer) return;
+          const colors = ["#ffcf4c", "#56dcbf", "#8db0ff", "#ff99ba", "#9c8dff"];
+          for (let i = 0; i < count; i += 1) {
+            const dot = document.createElement("span");
+            dot.className = "spark";
+            dot.style.left = 30 + Math.random() * 40 + "%";
+            dot.style.top = 40 + Math.random() * 18 + "%";
+            dot.style.background = colors[Math.floor(Math.random() * colors.length)];
+            dot.style.setProperty("--x", Math.round((Math.random() - 0.5) * 300) + "px");
+            dot.style.setProperty("--y", Math.round((Math.random() - 0.7) * 230) + "px");
+            layer.appendChild(dot);
+            window.setTimeout(() => dot.remove(), 900);
+          }
+        }
+
+        function resetLesson() {
+          state.stage = "intro";
+          state.questionIndex = 0;
+          state.selectedAnswerIndex = -1;
+          state.questionAnswered = false;
+          state.questionCorrect = false;
+          state.score = 0;
+          state.stars = 0;
+          state.streak = 0;
+          state.practiceIndex = 0;
+          state.practiceSelectedWord = "";
+          state.practiceChecked = false;
+          state.practiceScore = 0;
+          state.practiceCorrect = false;
+          state.lastNarrationKey = "";
+          stopNarration();
+        }
+
+        function handleAnswer(index) {
+          if (state.questionAnswered) return;
+          const q = QUESTION_SET[state.questionIndex];
+          state.questionAnswered = true;
+          state.selectedAnswerIndex = index;
+          if (index === q.answerIndex) {
+            state.questionCorrect = true;
+            state.score += 1;
+            state.stars += 2;
+            state.streak += 1;
+            render();
+            sparkleBurst(20);
+            speak(stickerLine(), true);
+            return;
+          }
+          state.questionCorrect = false;
+          state.streak = 0;
+          render();
+          speak("Nice try. The correct answer is " + q.options[q.answerIndex], true);
+        }
+
+        function handleQuestionNext() {
+          if (!state.questionAnswered) return;
+          if (state.questionIndex < QUESTION_SET.length - 1) {
+            state.questionIndex += 1;
+            state.questionAnswered = false;
+            state.selectedAnswerIndex = -1;
+            state.questionCorrect = false;
+            state.lastNarrationKey = "";
+            render();
+            return;
+          }
+          state.stage = "practice";
+          state.practiceIndex = 0;
+          state.practiceSelectedWord = "";
+          state.practiceChecked = false;
+          state.practiceCorrect = false;
+          state.lastNarrationKey = "";
+          render();
+          sparkleBurst(24);
+        }
+
+        function handlePracticeCheck() {
+          if (state.practiceChecked || !state.practiceSelectedWord) return;
+          const p = PRACTICE_SET[state.practiceIndex];
+          state.practiceChecked = true;
+          const good = state.practiceSelectedWord === p.expected;
+          state.practiceCorrect = good;
+          if (good) {
+            state.practiceScore += 1;
+            state.stars += 1;
+            render();
+            sparkleBurst(14);
+            speak("Correct. Great language practice.", true);
+            return;
+          }
+          render();
+          speak("Good attempt. The best word is " + p.expected, true);
+        }
+
+        function handlePracticeNext() {
+          if (!state.practiceChecked) return;
+          if (state.practiceIndex < PRACTICE_SET.length - 1) {
+            state.practiceIndex += 1;
+            state.practiceSelectedWord = "";
+            state.practiceChecked = false;
+            state.practiceCorrect = false;
+            state.lastNarrationKey = "";
+            render();
+            return;
+          }
+          state.stage = "result";
+          state.lastNarrationKey = "";
+          render();
+          sparkleBurst(28);
+        }
+
+        function bindEvents() {
+          const startQuiz = document.getElementById("start-quiz");
+          if (startQuiz) {
+            startQuiz.addEventListener("click", function () {
+              state.stage = "quiz";
+              state.lastNarrationKey = "";
+              render();
+            });
+          }
+
+          const toggleNarration = document.getElementById("toggle-narration");
+          if (toggleNarration) {
+            toggleNarration.addEventListener("click", function () {
+              state.narrationOn = !state.narrationOn;
+              if (!state.narrationOn) {
+                stopNarration();
+              } else {
+                state.lastNarrationKey = "";
+                speak(getNarrationText(), true);
+              }
+              render();
+            });
+          }
+
+          const readNow = document.getElementById("read-now");
+          if (readNow) {
+            readNow.addEventListener("click", function () {
+              speak(getNarrationText(), true);
+            });
+          }
+
+          document.querySelectorAll("[data-answer]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              handleAnswer(Number(button.getAttribute("data-answer")));
+            });
+          });
+
+          const questionNext = document.getElementById("question-next");
+          if (questionNext) {
+            questionNext.addEventListener("click", handleQuestionNext);
+          }
+
+          document.querySelectorAll("[data-word]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              if (state.practiceChecked) return;
+              state.practiceSelectedWord = button.getAttribute("data-word") || "";
+              render();
+            });
+          });
+
+          const checkPractice = document.getElementById("check-practice");
+          if (checkPractice) {
+            checkPractice.addEventListener("click", handlePracticeCheck);
+          }
+
+          const practiceNext = document.getElementById("practice-next");
+          if (practiceNext) {
+            practiceNext.addEventListener("click", handlePracticeNext);
+          }
+
+          const restartLesson = document.getElementById("restart-lesson");
+          if (restartLesson) {
+            restartLesson.addEventListener("click", function () {
+              resetLesson();
+              render();
+            });
+          }
+        }
+
+        function render() {
+          app.innerHTML = `
+            <main class="shell">
+              ${renderTopbar()}
+              <section class="screen">${renderScreen()}</section>
+              <div class="sparkle-layer" id="sparkles"></div>
+            </main>
+          `;
+          bindEvents();
+          window.setTimeout(maybeNarrate, 60);
+        }
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
